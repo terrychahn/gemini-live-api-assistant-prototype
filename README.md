@@ -12,12 +12,12 @@
 
 ```mermaid
 graph TD
-    User[\"사용자 (User)\"] -->|음성/텍스트| FE[\"프론트엔드 (Frontend)\"]
-    FE -->|WebSocket| BE[\"백엔드 (FastAPI)\"]
-    BE -->|Live Connection| Gemini[\"Gemini Live API\"]
+    User["사용자 (User)"] -->|음성/텍스트| FE["프론트엔드 (Frontend)"]
+    FE -->|WebSocket| BE["백엔드 (FastAPI)"]
+    BE -->|Live Connection| Gemini["Gemini Live API"]
     
-    Gemini -->|Tool Call?| ToolCheck{\"날씨 정보 필요?\"}
-    ToolCheck -- Yes --> Tool[\"get_weather 툴\"]
+    Gemini -->|Tool Call?| ToolCheck{"날씨 정보 필요?"}
+    ToolCheck -- Yes --> Tool["get_weather 툴"]
     Tool -->|날씨 정보| Gemini
     ToolCheck -- No --> Gemini
     
@@ -62,7 +62,6 @@ def get_weather(location: str) -> dict:
     """날씨 목업 API."""
     logger.info(f"get_weather called with location: '{location}'")
     
-    # 지능형 파싱 (단어 포함 여부 확인)
     if location and ("판교" in location or "Pangyo" in location):
         return {"location": "판교", "weather": "눈", "temperature": "-10C"}
     elif location and ("강남" in location or "Gangnam" in location):
