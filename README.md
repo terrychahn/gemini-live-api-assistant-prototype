@@ -12,22 +12,22 @@
 
 ```mermaid
 graph TD
-    User["사용자 (User)"] -->|음성/텍스트| FE["프론트엔드 (Frontend)"]
-    FE -->|WebSocket| BE["백엔드 (FastAPI)"]
-    BE -->|Live Connection| Gemini["Gemini Live API"]
+    UserNode["사용자 (User)"] -->|"음성/텍스트"| FrontendNode["프론트엔드 (Frontend)"]
+    FrontendNode -->|"WebSocket"| BackendNode["백엔드 (FastAPI)"]
+    BackendNode -->|"Live Connection"| GeminiNode["Gemini Live API"]
     
-    Gemini -->|Tool Call?| ToolCheck{"날씨 정보 필요?"}
-    ToolCheck -- Yes --> Tool["get_weather 툴"]
-    Tool -->|날씨 정보| Gemini
-    ToolCheck -- No --> Gemini
+    GeminiNode -->|"Tool Call?"| ConditionCheck{"날씨 정보 필요?"}
+    ConditionCheck -- Yes --> WeatherTool["get_weather 툴"]
+    WeatherTool -->|"날씨 정보"| GeminiNode
+    ConditionCheck -- No --> GeminiNode
     
-    Gemini -->|응답 (음성/텍스트)| BE
-    BE -->|WebSocket| FE
-    FE -->|응답 (재생/출력)| User
+    GeminiNode -->|"응답 (음성/텍스트)"| BackendNode
+    BackendNode -->|"WebSocket"| FrontendNode
+    FrontendNode -->|"응답 (재생/출력)"| UserNode
 
-    style User fill:#d4f0ff,stroke:#333,stroke-width:2px
-    style Gemini fill:#d4f0ff,stroke:#333,stroke-width:2px
-    style Tool fill:#f9f,stroke:#333,stroke-width:2px
+    style UserNode fill:#d4f0ff,stroke:#333,stroke-width:2px
+    style GeminiNode fill:#d4f0ff,stroke:#333,stroke-width:2px
+    style WeatherTool fill:#f9f,stroke:#333,stroke-width:2px
 ```
 
 1.  **사용자 입력**: 사용자가 음성(마이크) 또는 텍스트로 질문을 하면 프론트엔드가 이를 캡처하여 백엔드(WebSocket)로 전송합니다.
